@@ -75,12 +75,14 @@ export const ES: Content = {
       run: 'Comprar los 20 a la vez',
       again: 'Probar de nuevo',
       idle: '20 personas esperando, 1 unidad en stock.',
+      running: '20 pedidos al mismo tiempo…',
       result: '1 compra reservada y 19 avisos de “sin stock”. Ninguna venta de más.',
       note: 'Esto es una simulación visual. La prueba real está en',
       noteLink: 'el código del backend',
     },
     payment: {
       title: 'Qué pasa cuando alguien paga',
+      replay: 'Ver de nuevo',
       steps: [
         { name: 'Reserva', text: 'El stock queda apartado y la orden guarda el precio de ese momento.' },
         { name: 'Pago', text: 'La persona paga en Mercado Pago.' },

@@ -1,0 +1,181 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ground {
+  fill: color-mix(in srgb, var(--violet) 20%, var(--lavender));
+}
+
+.dark {
+  fill: var(--art);
+}
+
+.white {
+  fill: #fff;
+}
+
+.pink {
+  fill: var(--accent);
+}
+
+[class*='line-'],
+.handle {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line-white {
+  stroke: #fff;
+}
+
+.line-pink {
+  stroke: var(--accent);
+}
+
+.line-dark {
+  stroke: #b9a5dd;
+}
+
+.handle {
+  stroke: var(--art);
+  stroke-width: 7;
+}
+
+.check {
+  stroke-dasharray: 1;
+}
+
+.seal,
+.heart,
+.bell,
+.clapper,
+.lens,
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bell {
+  transform-origin: 50% 0;
+}
+
+.heart {
+  transform-origin: 50% 100%;
+}
+
+/* `--at` es el momento en que le toca a cada paso; lo define la lista. */
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.play) {
+    .shirt {
+      animation: drop 0.5s var(--at) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    }
+
+    .seal {
+      animation: pop 0.45s calc(var(--at) + 0.35s) cubic-bezier(0.3, 1.8, 0.5, 1) both;
+    }
+
+    .card {
+      animation: slide 0.6s calc(var(--at) + 0.1s) cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    }
+
+    .bell {
+      animation: ring 0.9s var(--at) ease-in-out both;
+    }
+
+    .clapper {
+      animation: clap 0.9s var(--at) ease-in-out both;
+    }
+
+    .waves,
+    .spark {
+      animation: appear 0.4s calc(var(--at) + 0.35s) ease-out both;
+    }
+
+    .lens {
+      animation: inspect 0.8s var(--at) ease-in-out both;
+    }
+
+    .check {
+      animation: draw 0.4s calc(var(--at) + 0.65s) ease-out both;
+    }
+
+    .heart {
+      animation: pop 0.6s calc(var(--at) + 0.1s) cubic-bezier(0.3, 1.8, 0.5, 1) both;
+    }
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(34px) rotate(9deg);
+  }
+}
+
+@keyframes ring {
+  20% {
+    transform: rotate(13deg);
+  }
+  40% {
+    transform: rotate(-11deg);
+  }
+  60% {
+    transform: rotate(7deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes clap {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes inspect {
+  from {
+    transform: translate(-34px, -32px);
+  }
+  50% {
+    transform: translate(-8px, -30px);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

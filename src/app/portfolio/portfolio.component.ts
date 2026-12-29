@@ -16,12 +16,13 @@ import { ES } from '../content/es';
 import { LINKS } from '../content/links';
 import { SeoService } from '../content/seo.service';
 import { GatarsisCaseComponent } from '../gatarsis/gatarsis-case.component';
+import { PointerVarsDirective } from '../motion/pointer-vars.directive';
 
 const CONTENT: Record<Lang, Content> = { es: ES, en: EN };
 
 @Component({
   selector: 'app-portfolio',
-  imports: [RouterLink, GatarsisCaseComponent, ContactFormComponent],
+  imports: [RouterLink, GatarsisCaseComponent, ContactFormComponent, PointerVarsDirective],
   templateUrl: './portfolio.component.html',
   styleUrl: './portfolio.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

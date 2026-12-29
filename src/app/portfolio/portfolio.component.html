@@ -23,14 +23,17 @@
 
 <main id="contenido" tabindex="-1">
   <section class="hero">
-    <img
-      class="portrait"
-      src="assets/img/francisco.webp"
-      [alt]="t().hero.portraitAlt"
-      width="1024"
-      height="1536"
-      fetchpriority="high"
-    />
+    <div class="portrait" appPointerVars>
+      <img
+        src="assets/img/francisco.webp"
+        [alt]="t().hero.portraitAlt"
+        width="1024"
+        height="1536"
+        fetchpriority="high"
+      />
+      <span class="light warm"></span>
+      <span class="light cold"></span>
+    </div>
     <div class="wrap hero-copy">
       <h1>{{ t().hero.title }}</h1>
       <p class="intro">{{ t().hero.intro }}</p>

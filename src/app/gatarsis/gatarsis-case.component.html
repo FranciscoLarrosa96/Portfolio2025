@@ -1,4 +1,21 @@
 <section class="case">
+  <svg class="cat" viewBox="0 0 150 130" aria-hidden="true" appPointerVars>
+    <path class="tail" d="M92 122C122 124 130 104 122 86S126 54 138 60" />
+    <path
+      class="fur"
+      d="M34 130c-4-30 4-50 16-60a32 32 0 0 1-9-22c0-7 0-26 3-35 1-4 5-4 8-1l12 12a44 44 0 0 1 16 0l12-12c3-3 7-3 8 1 3 9 3 28 3 35a32 32 0 0 1-9 22c12 10 18 30 14 60Z"
+    />
+    <g class="eyes">
+      <ellipse class="eye" cx="59" cy="46" rx="7.5" ry="8.5" />
+      <ellipse class="eye" cx="85" cy="46" rx="7.5" ry="8.5" />
+      <g class="pupils">
+        <ellipse cx="59" cy="46" rx="2.6" ry="5" />
+        <ellipse cx="85" cy="46" rx="2.6" ry="5" />
+      </g>
+    </g>
+    <path class="nose" d="M69 58h6l-3 3.5Z" />
+  </svg>
+
   <div class="wrap head">
     <h2>{{ t().title }}</h2>
     <div class="about">
@@ -18,23 +35,27 @@
           aria-controls="gatarsis-area"
           [attr.aria-selected]="selected() === i"
           [attr.tabindex]="selected() === i ? 0 : -1"
-          (click)="selected.set(i)"
+          (click)="select(i)"
         >
           {{ a.name }}
         </button>
       }
     </div>
-    <div id="gatarsis-area" role="tabpanel" [attr.aria-labelledby]="'tab-' + area().id">
-      <picture>
-        <source
-          media="(max-width: 620px)"
-          [attr.srcset]="area().image.replace('.webp', '-movil.webp')"
-          width="485"
-          height="832"
-        />
-        <img class="screen" [src]="area().image" [alt]="area().alt" width="1374" height="859" />
-      </picture>
-      <p class="caption">{{ area().text }}</p>
+    <div id="gatarsis-area" (appInView)="preload()" role="tabpanel" [attr.aria-labelledby]="'tab-' + area().id">
+      @for (a of [area()]; track a.id) {
+        <div [class.swap]="swapped()">
+          <picture>
+            <source
+              media="(max-width: 620px)"
+              [attr.srcset]="area().image.replace('.webp', '-movil.webp')"
+              width="485"
+              height="832"
+            />
+            <img class="screen" [src]="area().image" [alt]="area().alt" width="1374" height="859" />
+          </picture>
+          <p class="caption">{{ area().text }}</p>
+        </div>
+      }
     </div>
   </div>
 
@@ -54,21 +75,21 @@
     <div>
       <h3>{{ t().race.title }}</h3>
       <p>{{ t().race.text }}</p>
-      <button type="button" class="btn" (click)="toggleRace()">
-        {{ winner() === null ? t().race.run : t().race.again }}
+      <button type="button" class="btn" (click)="runRace()" [attr.aria-disabled]="race() === 'running'">
+        {{ race() === 'done' ? t().race.again : t().race.run }}
       </button>
     </div>
     <div>
-      <div class="people" [class.done]="winner() !== null" aria-hidden="true">
+      <div class="people" [class.running]="race() === 'running'" [class.done]="race() === 'done'" aria-hidden="true">
         @for (b of buyers; track b) {
-          <svg viewBox="0 0 24 24" [class.won]="winner() === b">
+          <svg viewBox="0 0 24 24" [class.won]="winner() === b" [style.--i]="b" [style.--col]="b % 10" [style.--row]="b < 10 ? 1 : -1">
             <path
               d="M12 20.5 4.2 12.9a5 5 0 0 1 7-7.1l.8.8.8-.8a5 5 0 0 1 7 7.1Z"
             />
           </svg>
         }
       </div>
-      <p class="result" aria-live="polite">{{ winner() === null ? t().race.idle : t().race.result }}</p>
+      <p class="result" aria-live="polite">{{ race() === 'idle' ? t().race.idle : race() === 'running' ? t().race.running : t().race.result }}</p>
       <p class="note">
         {{ t().race.note }}
         <a [href]="links.gatarsisTest" target="_blank" rel="noopener"
@@ -80,14 +101,18 @@
 
   <div class="wrap pay">
     <h3>{{ t().payment.title }}</h3>
-    <ol>
-      @for (s of t().payment.steps; track s.name) {
-        <li>
-          <strong>{{ s.name }}</strong>
-          <span>{{ s.text }}</span>
-        </li>
-      }
-    </ol>
+    @for (play of [plays()]; track play) {
+      <ol [class.play]="play > 0" (appInView)="plays() || plays.set(1)">
+        @for (s of t().payment.steps; track s.name; let i = $index) {
+          <li [style.--at]="i * 0.9 + 's'">
+            <app-step-art [step]="i" />
+            <strong>{{ s.name }}</strong>
+            <span>{{ s.text }}</span>
+          </li>
+        }
+      </ol>
+    }
+    <button type="button" class="replay" (click)="plays.set(plays() + 1)">{{ t().payment.replay }}</button>
     <p class="out">
       <a class="btn" [href]="links.gatarsis" target="_blank" rel="noopener"
         >{{ t().links.site }}<span class="sr-only">, {{ newTab() }}</span></a

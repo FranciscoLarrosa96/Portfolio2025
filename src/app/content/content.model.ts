@@ -53,11 +53,12 @@ export interface Content {
       run: string;
       again: string;
       idle: string;
+      running: string;
       result: string;
       note: string;
       noteLink: string;
     };
-    payment: { title: string; steps: { name: string; text: string }[] };
+    payment: { title: string; replay: string; steps: { name: string; text: string }[] };
     links: { site: string; front: string; back: string };
   };
   experience: {

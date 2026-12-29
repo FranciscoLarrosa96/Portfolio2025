@@ -75,12 +75,14 @@ export const EN: Content = {
       run: 'Buy all 20 at once',
       again: 'Try again',
       idle: '20 people waiting, 1 unit in stock.',
+      running: '20 orders at the same time…',
       result: '1 purchase reserved and 19 “out of stock” replies. Nothing oversold.',
       note: 'This is a visual simulation. The real test is in',
       noteLink: 'the backend code',
     },
     payment: {
       title: 'What happens when someone pays',
+      replay: 'Play again',
       steps: [
         { name: 'Reserve', text: 'Stock is set aside and the order keeps the price of that moment.' },
         { name: 'Pay', text: 'The buyer pays on Mercado Pago.' },
