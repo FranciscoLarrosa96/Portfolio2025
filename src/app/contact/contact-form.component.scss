@@ -1,0 +1,38 @@
+form {
+  display: grid;
+}
+
+label {
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid #6f6479;
+  border-radius: 6px;
+  background: #17111d;
+  color: #fff;
+  font-size: 1rem;
+
+  &[aria-invalid='true'] {
+    border-color: #ff7dbd;
+  }
+}
+
+.error {
+  margin-top: 6px;
+  color: #ff9fce;
+}
+
+.btn {
+  margin-top: 24px;
+}
+
+.state {
+  min-height: 1.6em;
+  margin-top: 14px;
+}

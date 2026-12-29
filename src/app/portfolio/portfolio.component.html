@@ -1,0 +1,131 @@
+<a class="skip" [routerLink]="home()" fragment="contenido">{{ t().nav.skip }}</a>
+
+<header class="top" id="inicio">
+  <div class="wrap top-row">
+    <a class="name" [routerLink]="home()">Francisco Larrosa</a>
+    <nav [attr.aria-label]="t().nav.label">
+      <a [routerLink]="home()" fragment="gatarsis">{{ t().nav.gatarsis }}</a>
+      <a [routerLink]="home()" fragment="experiencia">{{ t().nav.experience }}</a>
+      <a [routerLink]="home()" fragment="proyectos">{{ t().nav.projects }}</a>
+      <a [routerLink]="home()" fragment="contacto">{{ t().nav.contact }}</a>
+    </nav>
+    <div class="tools">
+      <a [routerLink]="otherLang()" [attr.lang]="lang() === 'es' ? 'en' : 'es'">{{ t().nav.switchLang }}</a>
+      <button type="button" (click)="toggleTheme()" [attr.aria-label]="t().nav.theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 1 0 18Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="hero">
+    <img
+      class="portrait"
+      src="assets/img/francisco.webp"
+      [alt]="t().hero.portraitAlt"
+      width="1024"
+      height="1536"
+      fetchpriority="high"
+    />
+    <div class="wrap hero-copy">
+      <h1>{{ t().hero.title }}</h1>
+      <p class="intro">{{ t().hero.intro }}</p>
+      <div class="actions">
+        <a class="btn" [routerLink]="home()" fragment="gatarsis">{{ t().hero.primary }}</a>
+        <a class="btn btn-line" [href]="links.cv" download="Francisco_Larrosa_CV.pdf">{{ t().hero.cv }}</a>
+      </div>
+      <p class="status">{{ t().hero.status }}</p>
+    </div>
+  </section>
+
+  <app-gatarsis-case id="gatarsis" [t]="t().gatarsis" [newTab]="t().nav.newTab" />
+
+  <section class="wrap block" id="experiencia">
+    <h2>{{ t().experience.title }}</h2>
+    <div class="exp">
+      <div>
+        @for (job of t().experience.jobs; track job.company) {
+          <article class="job">
+            <h3>{{ job.company }}</h3>
+            <p class="role">{{ job.role }}</p>
+            <p class="period">{{ job.period }}</p>
+            <ul>
+              @for (point of job.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+      <aside>
+        <h3>{{ t().experience.stackTitle }}</h3>
+        <dl>
+          @for (group of t().experience.stack; track group.name) {
+            <div>
+              <dt>{{ group.name }}</dt>
+              <dd>{{ group.items }}</dd>
+            </div>
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap block" id="proyectos">
+    <h2>{{ t().projects.title }}</h2>
+    <div class="projects">
+      @for (p of t().projects.list; track p.name) {
+        <article>
+          <img [src]="p.image" alt="" width="1200" height="580" loading="lazy" decoding="async" />
+          <h3>{{ p.name }}</h3>
+          <p class="kind">{{ p.kind }}</p>
+          <p>{{ p.text }}</p>
+          <p class="stack">{{ p.stack }}</p>
+          <p class="links">
+            <a [href]="p.url" target="_blank" rel="noopener"
+              >{{ t().projects.visit }}<span class="sr-only"> {{ p.name }}, {{ t().nav.newTab }}</span></a
+            >
+            @if (p.code) {
+              <a [href]="p.code" target="_blank" rel="noopener"
+                >{{ t().projects.code }}<span class="sr-only"> {{ p.name }}, {{ t().nav.newTab }}</span></a
+              >
+            }
+          </p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>{{ t().contact.title }}</h2>
+        <p class="lead">{{ t().contact.text }}</p>
+        <a class="email" [href]="'mailto:' + links.email">{{ links.email }}</a>
+        <div class="actions">
+          <button type="button" class="btn btn-line" (click)="copyEmail()">
+            <span aria-live="polite">{{ copied() ? t().contact.copied : t().contact.copy }}</span>
+          </button>
+          <a class="btn btn-line" [href]="links.cv" download="Francisco_Larrosa_CV.pdf">{{ t().contact.cv }}</a>
+        </div>
+        <p class="social">
+          <a [href]="links.linkedin" target="_blank" rel="noopener"
+            >LinkedIn<span class="sr-only">, {{ t().nav.newTab }}</span></a
+          >
+          <a [href]="links.github" target="_blank" rel="noopener"
+            >GitHub<span class="sr-only">, {{ t().nav.newTab }}</span></a
+          >
+        </p>
+      </div>
+      <app-contact-form [t]="t().contact.form" />
+    </div>
+    <footer class="wrap">
+      <p>{{ t().footer.made }}</p>
+      <a [routerLink]="home()" fragment="inicio">{{ t().footer.top }}</a>
+    </footer>
+  </section>
+</main>

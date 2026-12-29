@@ -1,0 +1,185 @@
+import { Content } from './content.model';
+
+export const ES: Content = {
+  meta: {
+    title: 'Francisco Larrosa, desarrollador Angular',
+    description:
+      'Desarrollador Angular con más de 4 años en aplicaciones en producción. Creador de Gatarsis, una plataforma solidaria con tienda, rifas, adopciones y pagos reales.',
+  },
+  nav: {
+    skip: 'Saltar al contenido',
+    label: 'Principal',
+    gatarsis: 'Gatarsis',
+    experience: 'Experiencia',
+    projects: 'Proyectos',
+    contact: 'Contacto',
+    switchLang: 'English',
+    theme: 'Cambiar entre tema claro y oscuro',
+    newTab: 'abre en otra pestaña',
+  },
+  hero: {
+    title: 'Hago software con el que la gente compra, dona y adopta.',
+    intro:
+      'Soy Francisco Larrosa, desarrollador Angular. Llevo más de 4 años trabajando en aplicaciones en producción y, por mi cuenta, construí Gatarsis: una plataforma solidaria que cobra de verdad.',
+    status: 'Abierto a nuevas oportunidades, en remoto desde Argentina',
+    primary: 'Ver Gatarsis',
+    cv: 'Descargar CV',
+    portraitAlt: 'Retrato de perfil de Francisco Larrosa',
+  },
+  gatarsis: {
+    title: 'Gatarsis está en producción y ayuda a pagar rescates de gatos.',
+    intro:
+      'Es la plataforma de un proyecto de rescate de Tandil. Reúne tienda, rifas, adopciones y una campaña de donaciones, con pagos por Mercado Pago.',
+    built:
+      'Hice el frontend en Angular 22, el backend en NestJS con PostgreSQL y el panel para manejar stock, pedidos, pagos y reembolsos.',
+    figures: [
+      { value: '137', label: 'corazones de $1.000 aportados en la campaña actual' },
+      { value: '62 de 100', label: 'números vendidos en la rifa actual' },
+      { value: '317', label: 'pruebas automatizadas en el frontend' },
+    ],
+    figuresNote: 'Datos del sitio y del repositorio en diciembre de 2026.',
+    areasLabel: 'Partes de Gatarsis',
+    areas: [
+      {
+        id: 'corazones',
+        name: 'Corazones',
+        image: 'assets/img/gatarsis/corazones.webp',
+        alt: 'Campaña de Gatarsis: un corazón formado por 850 corazones, 137 encendidos, sobre las sierras de Tandil',
+        text: 'Cada aporte de $1.000 enciende un corazón del mural y una ventana del pueblo. El cielo amanece a medida que la campaña se acerca a la meta.',
+      },
+      {
+        id: 'tienda',
+        name: 'Tienda',
+        image: 'assets/img/gatarsis/tienda.webp',
+        alt: 'Tienda de Gatarsis con un llavero y una remera a la venta',
+        text: 'Catálogo con variantes, carrito y pago con Mercado Pago. El stock queda reservado mientras la persona termina de pagar.',
+      },
+      {
+        id: 'rifa',
+        name: 'Rifa',
+        image: 'assets/img/gatarsis/rifa.webp',
+        alt: 'Rifa de Gatarsis con 62 de 100 números vendidos',
+        text: 'Cada persona elige sus números, los reserva y los paga. Desde el panel se cargan ventas manuales y se hace el sorteo.',
+      },
+      {
+        id: 'adopciones',
+        name: 'Adopciones',
+        image: 'assets/img/gatarsis/adopciones.webp',
+        alt: 'Página de adopciones de Gatarsis con un gato mirando por una ventana protegida',
+        text: 'Un cuestionario de seis pasos acompaña cada solicitud. Si la conexión falla, reintentar el envío no la duplica.',
+      },
+    ],
+    race: {
+      title: 'Queda una remera y la quieren 20 personas',
+      text: 'El backend reserva stock con una sola operación atómica en PostgreSQL, así que no vende lo que no tiene. Una prueba automática lanza 20 compras simultáneas sobre la última unidad para comprobarlo.',
+      run: 'Comprar los 20 a la vez',
+      again: 'Probar de nuevo',
+      idle: '20 personas esperando, 1 unidad en stock.',
+      result: '1 compra reservada y 19 avisos de “sin stock”. Ninguna venta de más.',
+      note: 'Esto es una simulación visual. La prueba real está en',
+      noteLink: 'el código del backend',
+    },
+    payment: {
+      title: 'Qué pasa cuando alguien paga',
+      steps: [
+        { name: 'Reserva', text: 'El stock queda apartado y la orden guarda el precio de ese momento.' },
+        { name: 'Pago', text: 'La persona paga en Mercado Pago.' },
+        { name: 'Aviso', text: 'Mercado Pago notifica al backend, que valida la firma del mensaje.' },
+        { name: 'Control', text: 'El backend consulta el pago y compara moneda e importe exacto.' },
+        { name: 'Venta', text: 'Recién ahí descuenta el stock. Si algo no coincide, queda en revisión.' },
+      ],
+    },
+    links: {
+      site: 'Visitar gatarsis.com.ar',
+      front: 'Código del frontend',
+      back: 'Código del backend',
+    },
+  },
+  experience: {
+    title: 'Más de 4 años con Angular en producción',
+    jobs: [
+      {
+        company: '7 Ideas Software',
+        role: 'Desarrollador frontend Angular, tiempo completo',
+        period: 'Agosto de 2022 a hoy',
+        points: [
+          'Desarrollo y mantengo aplicaciones en producción, de Angular 14 a 22.',
+          'Modernizo código heredado con componentes standalone, Signals y la sintaxis actual de plantillas.',
+          'Integro APIs REST con RxJS, interceptores y manejo centralizado de errores.',
+          'Trabajo con equipos de backend en Java, reviso código y participo en ceremonias ágiles.',
+        ],
+      },
+      {
+        company: 'RIU, a través de Mindata',
+        role: 'Desarrollador frontend Angular, freelance',
+        period: 'Agosto a noviembre de 2025',
+        points: [
+          'Construí una landing gastronómica con estado basado en Signals y sin dependencias innecesarias.',
+          'Escribí pruebas unitarias con Jest y superé el 85% de cobertura.',
+        ],
+      },
+    ],
+    stackTitle: 'Con qué trabajo',
+    stack: [
+      { name: 'Frontend', items: 'Angular, TypeScript, RxJS, Signals, SSR y prerender' },
+      { name: 'Interfaz', items: 'Tailwind CSS, Angular Material, SCSS, accesibilidad' },
+      { name: 'Backend', items: 'NestJS, PostgreSQL y TypeORM, en Gatarsis' },
+      { name: 'Calidad y entrega', items: 'Jest, Vitest, Docker, Git, Linux' },
+      { name: 'Idiomas', items: 'Español nativo, inglés intermedio' },
+    ],
+  },
+  projects: {
+    title: 'Otros proyectos',
+    visit: 'Visitar',
+    code: 'Ver código',
+    list: [
+      {
+        name: '7 Ideas',
+        kind: 'Sitio institucional',
+        text: 'El sitio de una empresa de software de Tandil: servicios, equipo y contacto para nuevos clientes.',
+        stack: 'Angular, Tailwind CSS',
+        image: 'assets/img/7ideas.webp',
+        url: 'https://www.sieteideas.com.ar/',
+      },
+      {
+        name: 'BioMind',
+        kind: 'Aplicación con IA',
+        text: 'Lee el PDF de un análisis de laboratorio y lo explica en lenguaje claro con Google Gemini.',
+        stack: 'Angular, TypeScript, Google Gemini',
+        image: 'assets/img/biomind.webp',
+        url: 'https://franciscolarrosa96.github.io/BioMind/',
+        code: 'https://github.com/FranciscoLarrosa96/BioMind',
+      },
+      {
+        name: 'Clínica de Ojos',
+        kind: 'Sitio de salud',
+        text: 'Especialidades, profesionales y turnos de una clínica oftalmológica, fáciles de encontrar.',
+        stack: 'HTML, CSS, JavaScript',
+        image: 'assets/img/clinica.webp',
+        url: 'https://franciscolarrosa96.github.io/ClinicaDeOjos/#home',
+        code: 'https://github.com/FranciscoLarrosa96/ClinicaDeOjos',
+      },
+    ],
+  },
+  contact: {
+    title: '¿Buscás a alguien para tu equipo?',
+    text: 'Contame qué están construyendo y qué necesitan. También podés escribirme por LinkedIn.',
+    copy: 'Copiar email',
+    copied: 'Email copiado',
+    cv: 'Descargar CV',
+    form: {
+      title: 'Escribime desde acá',
+      name: 'Tu nombre',
+      email: 'Tu email',
+      message: 'Mensaje',
+      errorName: 'Escribí tu nombre.',
+      errorEmail: 'Ingresá un email válido, por ejemplo nombre@empresa.com.',
+      errorMessage: 'Escribí un mensaje.',
+      send: 'Enviar mensaje',
+      sending: 'Enviando mensaje…',
+      sent: 'Mensaje enviado. Te respondo por email.',
+      failed: 'No se pudo enviar. Tu mensaje sigue acá: probá de nuevo o escribime por email.',
+    },
+  },
+  footer: { made: 'Hecho en Tandil con Angular 22. Y unos cuantos mates.', top: 'Volver arriba' },
+};

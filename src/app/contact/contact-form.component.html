@@ -1,0 +1,55 @@
+<form [formGroup]="form" (ngSubmit)="send()" [attr.aria-busy]="status() === 'sending'" novalidate>
+  <h3>{{ t().title }}</h3>
+
+  <label for="name">{{ t().name }}</label>
+  <input
+    id="name"
+    type="text"
+    autocomplete="name"
+    formControlName="name"
+    [attr.aria-invalid]="invalid('name')"
+    [attr.aria-describedby]="invalid('name') ? 'name-error' : null"
+  />
+  @if (invalid('name')) {
+    <p class="error" id="name-error">{{ t().errorName }}</p>
+  }
+
+  <label for="email">{{ t().email }}</label>
+  <input
+    id="email"
+    type="email"
+    autocomplete="email"
+    formControlName="email"
+    [attr.aria-invalid]="invalid('email')"
+    [attr.aria-describedby]="invalid('email') ? 'email-error' : null"
+  />
+  @if (invalid('email')) {
+    <p class="error" id="email-error">{{ t().errorEmail }}</p>
+  }
+
+  <label for="message">{{ t().message }}</label>
+  <textarea
+    id="message"
+    rows="4"
+    formControlName="message"
+    [attr.aria-invalid]="invalid('message')"
+    [attr.aria-describedby]="invalid('message') ? 'message-error' : null"
+  ></textarea>
+  @if (invalid('message')) {
+    <p class="error" id="message-error">{{ t().errorMessage }}</p>
+  }
+
+  <button type="submit" class="btn" [disabled]="status() === 'sending'">
+    {{ status() === 'sending' ? t().sending : t().send }}
+  </button>
+  <p class="state" aria-live="polite">
+    @switch (status()) {
+      @case ('sent') {
+        {{ t().sent }}
+      }
+      @case ('failed') {
+        {{ t().failed }}
+      }
+    }
+  </p>
+</form>

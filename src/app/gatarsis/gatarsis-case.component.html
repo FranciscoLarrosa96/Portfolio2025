@@ -1,0 +1,103 @@
+<section class="case">
+  <div class="wrap head">
+    <h2>{{ t().title }}</h2>
+    <div class="about">
+      <p>{{ t().intro }}</p>
+      <p>{{ t().built }}</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" [attr.aria-label]="t().areasLabel" (keydown)="onTabKey($event)">
+      @for (a of t().areas; track a.id; let i = $index) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          [id]="'tab-' + a.id"
+          aria-controls="gatarsis-area"
+          [attr.aria-selected]="selected() === i"
+          [attr.tabindex]="selected() === i ? 0 : -1"
+          (click)="selected.set(i)"
+        >
+          {{ a.name }}
+        </button>
+      }
+    </div>
+    <div id="gatarsis-area" role="tabpanel" [attr.aria-labelledby]="'tab-' + area().id">
+      <picture>
+        <source
+          media="(max-width: 620px)"
+          [attr.srcset]="area().image.replace('.webp', '-movil.webp')"
+          width="485"
+          height="832"
+        />
+        <img class="screen" [src]="area().image" [alt]="area().alt" width="1374" height="859" />
+      </picture>
+      <p class="caption">{{ area().text }}</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <dl class="figures">
+      @for (f of t().figures; track f.label) {
+        <div>
+          <dt>{{ f.label }}</dt>
+          <dd>{{ f.value }}</dd>
+        </div>
+      }
+    </dl>
+    <p class="note">{{ t().figuresNote }}</p>
+  </div>
+
+  <div class="wrap race">
+    <div>
+      <h3>{{ t().race.title }}</h3>
+      <p>{{ t().race.text }}</p>
+      <button type="button" class="btn" (click)="toggleRace()">
+        {{ winner() === null ? t().race.run : t().race.again }}
+      </button>
+    </div>
+    <div>
+      <div class="people" [class.done]="winner() !== null" aria-hidden="true">
+        @for (b of buyers; track b) {
+          <svg viewBox="0 0 24 24" [class.won]="winner() === b">
+            <path
+              d="M12 20.5 4.2 12.9a5 5 0 0 1 7-7.1l.8.8.8-.8a5 5 0 0 1 7 7.1Z"
+            />
+          </svg>
+        }
+      </div>
+      <p class="result" aria-live="polite">{{ winner() === null ? t().race.idle : t().race.result }}</p>
+      <p class="note">
+        {{ t().race.note }}
+        <a [href]="links.gatarsisTest" target="_blank" rel="noopener"
+          >{{ t().race.noteLink }}<span class="sr-only">, {{ newTab() }}</span></a
+        >.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap pay">
+    <h3>{{ t().payment.title }}</h3>
+    <ol>
+      @for (s of t().payment.steps; track s.name) {
+        <li>
+          <strong>{{ s.name }}</strong>
+          <span>{{ s.text }}</span>
+        </li>
+      }
+    </ol>
+    <p class="out">
+      <a class="btn" [href]="links.gatarsis" target="_blank" rel="noopener"
+        >{{ t().links.site }}<span class="sr-only">, {{ newTab() }}</span></a
+      >
+      <a class="btn btn-line" [href]="links.gatarsisFront" target="_blank" rel="noopener"
+        >{{ t().links.front }}<span class="sr-only">, {{ newTab() }}</span></a
+      >
+      <a class="btn btn-line" [href]="links.gatarsisBack" target="_blank" rel="noopener"
+        >{{ t().links.back }}<span class="sr-only">, {{ newTab() }}</span></a
+      >
+    </p>
+  </div>
+</section>
